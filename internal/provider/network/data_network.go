@@ -260,6 +260,11 @@ func DataNetwork() *schema.Resource {
 				Type:        schema.TypeString,
 				Computed:    true,
 			},
+			"wan_vlan": {
+				Description: "The VLAN ID WAN traffic is tagged with. 0 means untagged.",
+				Type:        schema.TypeInt,
+				Computed:    true,
+			},
 			"wan_egress_qos": {
 				Description: "Specifies the WAN egress quality of service.",
 				Type:        schema.TypeInt,
@@ -385,6 +390,7 @@ func dataNetworkRead(ctx context.Context, d *schema.ResourceData, meta interface
 				"wan_type":              n.WANType,
 				"wan_dns":               wanDNS,
 				"wan_networkgroup":      n.WANNetworkGroup,
+				"wan_vlan":              n.WANVLAN,
 				"wan_egress_qos":        n.WANEgressQOS,
 				"wan_username":          n.WANUsername,
 				"x_wan_password":        n.XWANPassword,

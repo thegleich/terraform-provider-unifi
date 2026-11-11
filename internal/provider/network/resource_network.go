@@ -654,6 +654,13 @@ func ResourceNetwork() *schema.Resource {
 				Optional:     true,
 				ValidateFunc: validateWANNetworkGroup,
 			},
+			"wan_vlan": {
+				Description: "The VLAN ID to tag WAN traffic with, as required by some ISPs. " +
+					"0 (default) sends WAN traffic untagged.",
+				Type:         schema.TypeInt,
+				Optional:     true,
+				ValidateFunc: validateVLANID,
+			},
 			"wan_egress_qos": {
 				Description: "Quality of Service (QoS) priority for WAN egress traffic (0-7).\n" +
 					"* 0 (default) - Best effort\n" +
@@ -906,6 +913,7 @@ func resourceNetworkGetResourceData(d *schema.ResourceData) (*unifi.Network, err
 	vpnType, _ := d.Get("vpn_type").(string)
 	wanUsername, _ := d.Get("wan_username").(string)
 	wanPassword, _ := d.Get("x_wan_password").(string)
+	wanVLAN, _ := d.Get("wan_vlan").(int)
 
 	// For a LAN the `subnet` is the gateway address, so CidrOneBased applies the +1
 	// host offset. A vpn-client's subnet is the tunnel interface address; CidrZeroBased
@@ -953,6 +961,9 @@ func resourceNetworkGetResourceData(d *schema.ResourceData) (*unifi.Network, err
 		XWANPassword:            wanPassword,
 		WANPppoeUsernameEnabled: wanUsername != "",
 		WANPppoePasswordEnabled: wanPassword != "",
+
+		WANVLAN:        wanVLAN,
+		WANVLANEnabled: wanVLAN != 0,
 
 		VPNType:             vpnType,
 		UidVPNCustomRouting: uidVPNCustomRouting,
@@ -1258,6 +1269,11 @@ func resourceNetworkSetResourceData(resp *unifi.Network, d *schema.ResourceData,
 		vlan = resp.VLAN
 	}
 
+	wanVLAN := 0
+	if resp.WANVLANEnabled {
+		wanVLAN = resp.WANVLAN
+	}
+
 	wanUsername := ""
 	if resp.WANPppoeUsernameEnabled {
 		wanUsername = resp.WANUsername
@@ -1400,6 +1416,7 @@ func resourceNetworkSetResourceData(resp *unifi.Network, d *schema.ResourceData,
 		"wan_type_v6":                resp.WANTypeV6,
 		"wan_type":                   wanType,
 		"wan_username":               wanUsername,
+		"wan_vlan":                   wanVLAN,
 		"x_wan_password":             wanPassword,
 
 		"vpn_type":                               resp.VPNType,

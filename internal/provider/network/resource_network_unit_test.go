@@ -207,3 +207,50 @@ func TestResourceNetworkSetResourceData_wanCredentialsEnabled(t *testing.T) {
 		})
 	}
 }
+
+// TestResourceNetworkGetResourceData_wanVLANEnabled guards that a configured wan_vlan is sent with
+// its enable flag: the controller doesn't tag WAN traffic otherwise.
+func TestResourceNetworkGetResourceData_wanVLANEnabled(t *testing.T) {
+	for _, c := range []struct {
+		name string
+		vlan int
+	}{
+		{"set", 10},
+		{"unset", 0},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			d := ResourceNetwork().TestResourceData()
+			require.NoError(t, d.Set("purpose", "wan"))
+			require.NoError(t, d.Set("wan_vlan", c.vlan))
+
+			n, err := resourceNetworkGetResourceData(d)
+			require.NoError(t, err)
+			assert.Equal(t, c.vlan, n.WANVLAN)
+			assert.Equal(t, c.vlan != 0, n.WANVLANEnabled)
+		})
+	}
+}
+
+// TestResourceNetworkSetResourceData_wanVLANEnabled guards that a WAN VLAN the controller has
+// disabled reads back as 0, so the drift shows up as a diff against the configured value.
+func TestResourceNetworkSetResourceData_wanVLANEnabled(t *testing.T) {
+	for _, c := range []struct {
+		name     string
+		enabled  bool
+		expected int
+	}{
+		{"enabled", true, 10},
+		{"disabled", false, 0},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			d := ResourceNetwork().TestResourceData()
+			diags := resourceNetworkSetResourceData(&unifi.Network{
+				Purpose:        "wan",
+				WANVLAN:        10,
+				WANVLANEnabled: c.enabled,
+			}, d, "default")
+			require.False(t, diags.HasError(), "%v", diags)
+			assert.Equal(t, c.expected, d.Get("wan_vlan"))
+		})
+	}
+}

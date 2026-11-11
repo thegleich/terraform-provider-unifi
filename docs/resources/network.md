@@ -337,6 +337,7 @@ Choose based on your ISP's requirements.
 * Required for PPPoE connections
 * May be needed for some ISP configurations
 * Cannot contain spaces or special characters
+- `wan_vlan` (Number) The VLAN ID to tag WAN traffic with, as required by some ISPs. 0 (default) sends WAN traffic untagged.
 - `wireguard_client_mode` (String) How the WireGuard VPN client peer is configured. Currently only `manual` is supported, configuring the peer with the individual `wireguard_client_*` arguments. Only applicable when `vpn_type` is 'wireguard-client'.
 - `wireguard_client_peer_ip` (String) The remote WireGuard server's endpoint host or IP address that the gateway dials. Only applicable when `vpn_type` is 'wireguard-client'.
 - `wireguard_client_peer_port` (Number) The remote WireGuard server's listen port (e.g. 51820). Only applicable when `vpn_type` is 'wireguard-client'.
