@@ -206,6 +206,7 @@ func (p *unifiProvider) Resources(_ context.Context) []func() resource.Resource 
 		settings.NewLcmResource,
 		settings.NewLocaleResource,
 		settings.NewMagicSiteToSiteVpnResource,
+		settings.NewMdnsResource,
 		settings.NewNetworkOptimizationResource,
 		settings.NewNtpResource,
 		settings.NewRsyslogdResource,
