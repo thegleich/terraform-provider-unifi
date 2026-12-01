@@ -594,9 +594,12 @@ func ResourceNetwork() *schema.Resource {
 				Description: "Enables Multicast DNS (mDNS/Bonjour/Avahi) on the network. When enabled:\n" +
 					"* Allows device discovery (e.g., printers, Chromecasts)\n" +
 					"* Supports zero-configuration networking\n" +
-					"* Available on Controller version 7 and later",
-				Type:     schema.TypeBool,
-				Optional: true,
+					"* Available on Controller version 7 and later\n\n" +
+					"Controllers with the site-wide mDNS proxy setting derive this from `unifi_setting_mdns` and ignore the value sent here.",
+				Type:       schema.TypeBool,
+				Optional:   true,
+				Computed:   true,
+				Deprecated: "Use `unifi_setting_mdns` instead; newer controllers derive this from that site-wide setting.",
 			},
 			"wan_ip": {
 				Description: "The static IPv4 address for WAN interface.\n" +

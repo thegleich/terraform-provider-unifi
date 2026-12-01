@@ -269,10 +269,12 @@ Only applicable when `ipv6_interface_type` is 'static'.
 Must be a valid IPv6 subnet allocated to your organization.
 
 This attribute is `Optional` + `Computed`: when omitted from configuration it inherits the current value reported by the controller, so a value configured in the UI (or read in via `terraform import`) is preserved rather than planned for removal. Note the standard `Optional`+`Computed` "sticky value" semantics — once the controller has a value, removing the attribute from configuration leaves that value in place rather than clearing it (the provider serializes this field with `omitempty`, so an empty value is never sent). There is therefore no way to clear it by deleting it from configuration; switch `ipv6_interface_type` away from 'static' to disable static IPv6 instead. Set it explicitly to manage the value from Terraform.
-- `multicast_dns` (Boolean) Enables Multicast DNS (mDNS/Bonjour/Avahi) on the network. When enabled:
+- `multicast_dns` (Boolean, Deprecated) Enables Multicast DNS (mDNS/Bonjour/Avahi) on the network. When enabled:
 * Allows device discovery (e.g., printers, Chromecasts)
 * Supports zero-configuration networking
 * Available on Controller version 7 and later
+
+Controllers with the site-wide mDNS proxy setting derive this from `unifi_setting_mdns` and ignore the value sent here. Use `unifi_setting_mdns` instead; newer controllers derive this from that site-wide setting.
 - `network_group` (String) The network group for this network. Default is 'LAN'. For WAN networks, use 'WAN' or 'WAN2'. Network groups help organize and apply policies to multiple networks. Defaults to `LAN`.
 - `network_isolation_enabled` (Boolean) Isolates this network from other local networks/VLANs on the site. When enabled:
 * Hosts on this network cannot route to or from other local networks on the site
