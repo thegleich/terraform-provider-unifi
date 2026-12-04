@@ -199,6 +199,7 @@ func (p *unifiProvider) Resources(_ context.Context) []func() resource.Resource 
 		settings.NewAutoSpeedtestResource,
 		settings.NewConnectivityResource,
 		settings.NewCountryResource,
+		settings.NewDohResource,
 		settings.NewDpiResource,
 		settings.NewEtherLightingResource,
 		settings.NewGuestAccessResource,

@@ -184,6 +184,7 @@ This provider is a fork of the original [paultyng/terraform-provider-unifi](http
 
 - `unifi_setting_auto_speedtest` - Manage automatic speed test configuration
 - `unifi_setting_country` - Configure country settings
+- `unifi_setting_doh` - Manage encrypted DNS (DNS-over-HTTPS) settings
 - `unifi_setting_dpi` - Manage Deep Packet Inspection settings
 - `unifi_setting_guest_access` - Configure guest network access settings
 - `unifi_setting_ips` - Manage Intrusion Prevention System settings
